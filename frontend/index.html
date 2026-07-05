@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSmart AI - Multi-Agent Farming Intelligence</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eefdf4',
+                            100: '#dcfbe9',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans overflow-x-hidden">
+
+    <!-- Top Navigation Bar -->
+    <header class="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-md sticky top-0 z-40 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center shadow-lg shadow-brand-500/20">
+                <i class="fa-solid fa-leaf text-white text-xl"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent">AgriSmart AI</h1>
+                <p class="text-xs text-slate-400">Multi-Agent Agricultural System</p>
+            </div>
+        </div>
+
+        <!-- Connection & API Key Badges -->
+        <div class="flex items-center gap-4">
+            <!-- Mandi Prices Ticker -->
+            <div class="hidden lg:flex items-center gap-2 bg-slate-900/80 border border-slate-800 rounded-lg px-4 py-1.5 text-xs max-w-sm overflow-hidden">
+                <span class="text-brand-400 font-semibold uppercase flex items-center gap-1 shrink-0"><i class="fa-solid fa-chart-line"></i> Mandi Feed:</span>
+                <div id="mandi-ticker-container" class="relative w-48 h-4 overflow-hidden">
+                    <div id="mandi-ticker" class="absolute whitespace-nowrap animate-ticker">Loading prices...</div>
+                </div>
+            </div>
+
+            <!-- API Key Status Badge -->
+            <button onclick="openSettings()" class="flex items-center gap-2 bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl px-4 py-2 text-xs transition duration-200 group">
+                <span class="relative flex h-2 w-2">
+                    <span id="api-status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"></span>
+                    <span id="api-status-dot" class="relative inline-flex rounded-full h-2 w-2"></span>
+                </span>
+                <span id="api-status-text" class="text-slate-300">Checking API Key...</span>
+                <i class="fa-solid fa-gear text-slate-400 group-hover:text-emerald-400 transition-colors ml-1"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Left Section: Interactive Agent Orchestrator Chat (Col span 7) -->
+        <section class="lg:col-span-7 flex flex-col bg-slate-900/30 border border-slate-800/80 rounded-2xl overflow-hidden glass-panel h-[78vh]">
+            <!-- Chat Header -->
+            <div class="border-b border-slate-800/80 bg-slate-900/40 p-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-robot text-brand-400 text-lg"></i>
+                    <div>
+                        <h2 class="font-semibold text-slate-200">Agent Orchestrator</h2>
+                        <p class="text-xs text-slate-400">Routes inputs dynamically to specialized nodes</p>
+                    </div>
+                </div>
+                <button onclick="startNewConversation()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white px-3 py-1.5 rounded-lg border border-slate-700/60 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-plus"></i> New Query
+                </button>
+            </div>
+
+            <!-- Chat Message Window -->
+            <div id="chat-window" class="flex-1 overflow-y-auto p-4 space-y-4">
+                <!-- Welcome/Placeholder Card -->
+                <div id="chat-welcome" class="h-full flex flex-col items-center justify-center text-center px-6 max-w-md mx-auto space-y-4">
+                    <div class="h-16 w-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-brand-400 text-3xl">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg text-slate-200">Welcome to AgriSmart AI</h3>
+                        <p class="text-sm text-slate-400 mt-1">Ask questions about crop diseases, watering, fertilizer recommendations, crop suggestions, or market prices. Our agent orchestrator will route it to the right experts.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 w-full pt-2">
+                        <button onclick="prefillQuery('My tomato leaves have brown spots and the soil is dry.')" class="text-left text-xs bg-slate-900/60 hover:bg-slate-800 border border-slate-800 rounded-lg p-2 text-slate-300 hover:text-white transition">
+                            <span class="font-medium block text-brand-400"><i class="fa-solid fa-bug"></i> Spot & Soil Analysis</span>
+                            tomato leaves have brown spots, soil is dry...
+                        </button>
+                        <button onclick="prefillQuery('I want to grow crops in Tamil Nadu in June. Recommend crops and government subsidies.')" class="text-left text-xs bg-slate-900/60 hover:bg-slate-800 border border-slate-800 rounded-lg p-2 text-slate-300 hover:text-white transition">
+                            <span class="font-medium block text-amber-400"><i class="fa-solid fa-map-location-dot"></i> Crop & Schemes</span>
+                            Tamil Nadu in June crop suggestions and schemes...
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soil & Image Context Attachments bar -->
+            <div id="attachments-preview-bar" class="hidden border-t border-slate-800/80 bg-slate-950/60 px-4 py-2 flex items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="soil-attachment-badge" class="hidden text-xs bg-emerald-950/60 text-emerald-400 border border-emerald-800/60 px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                        <i class="fa-solid fa-vial"></i> Soil Parameters Attached
+                        <button onclick="clearSoilAttachment()" class="text-slate-400 hover:text-rose-400"><i class="fa-solid fa-xmark"></i></button>
+                    </span>
+                    <span id="image-attachment-badge" class="hidden text-xs bg-sky-950/60 text-sky-400 border border-sky-800/60 px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                        <i class="fa-solid fa-image"></i> Leaf Image Attached
+                        <button onclick="clearImageAttachment()" class="text-slate-400 hover:text-rose-400"><i class="fa-solid fa-xmark"></i></button>
+                    </span>
+                </div>
+                <span class="text-[10px] text-slate-500">Inputs will be sent to the active agents</span>
+            </div>
+
+            <!-- Chat Inputs Panel -->
+            <div class="border-t border-slate-800/80 bg-slate-900/50 p-4">
+                <form id="chat-form" onsubmit="handleChatSubmit(event)" class="space-y-3">
+                    <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 focus-within:border-brand-500/80 transition duration-200">
+                        <input type="text" id="query-input" placeholder="Type your farming question here..." class="bg-transparent border-none outline-none flex-1 text-slate-200 text-sm placeholder:text-slate-500" required>
+                        
+                        <!-- Leaf Image Input Trigger -->
+                        <button type="button" onclick="triggerImageUpload()" title="Attach Plant leaf photo" class="text-slate-400 hover:text-sky-400 p-1.5 transition">
+                            <i class="fa-solid fa-camera text-base"></i>
+                        </button>
+                        <input type="file" id="image-input" accept="image/*" class="hidden" onchange="handleImageSelected(event)">
+
+                        <!-- Soil Attachment Toggle -->
+                        <button type="button" onclick="toggleSoilAttachment()" id="soil-attach-btn" title="Attach Current Soil Stats" class="text-slate-400 hover:text-emerald-400 p-1.5 transition">
+                            <i class="fa-solid fa-vial-virus text-base"></i>
+                        </button>
+
+                        <button type="submit" class="bg-gradient-to-r from-brand-600 to-emerald-500 hover:from-brand-500 hover:to-emerald-400 text-white rounded-lg px-4 py-2 text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-brand-500/10 active:scale-95 transition duration-150">
+                            Send <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Right Section: Interactive Farming Tools Widgets (Col span 5) -->
+        <section class="lg:col-span-5 flex flex-col gap-6 h-[78vh] overflow-y-auto pr-1">
+            
+            <!-- Tool 1: Soil Analyser & Diagnostics -->
+            <div class="bg-slate-900/30 border border-slate-800/80 rounded-2xl p-5 glass-panel space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-slate-200 flex items-center gap-2 text-sm uppercase tracking-wide">
+                        <i class="fa-solid fa-flask text-emerald-400"></i> Soil Health Station
+                    </h3>
+                    <span class="text-[10px] text-slate-400 bg-slate-900 border border-slate-800 px-2 py-0.5 rounded-full">Diagnostics</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-[11px] font-medium text-slate-400 flex justify-between">Nitrogen (N) <span id="val-n" class="text-emerald-400 font-semibold">45 mg/kg</span></label>
+                        <input type="range" id="input-n" min="0" max="150" value="45" oninput="updateSoilLabel('n', this.value)" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-[11px] font-medium text-slate-400 flex justify-between">Phosphorus (P) <span id="val-p" class="text-emerald-400 font-semibold">30 mg/kg</span></label>
+                        <input type="range" id="input-p" min="0" max="150" value="30" oninput="updateSoilLabel('p', this.value)" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-[11px] font-medium text-slate-400 flex justify-between">Potassium (K) <span id="val-k" class="text-emerald-400 font-semibold">120 mg/kg</span></label>
+                        <input type="range" id="input-k" min="0" max="300" value="120" oninput="updateSoilLabel('k', this.value)" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-[11px] font-medium text-slate-400 flex justify-between">Soil pH <span id="val-ph" class="text-amber-400 font-semibold">6.2</span></label>
+                        <input type="range" id="input-ph" min="3.0" max="10.0" step="0.1" value="6.2" oninput="updateSoilLabel('ph', this.value)" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                    </div>
+                    <div class="col-span-2 space-y-1">
+                        <label class="text-[11px] font-medium text-slate-400 flex justify-between">Soil Moisture (%) <span id="val-moisture" class="text-sky-400 font-semibold">35%</span></label>
+                        <input type="range" id="input-moisture" min="0" max="100" value="35" oninput="updateSoilLabel('moisture', this.value)" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-sky-500">
+                    </div>
+                </div>
+
+                <!-- Soil Action Buttons -->
+                <div class="flex items-center gap-2 pt-2">
+                    <button onclick="runSoilDiagnostic()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl py-2.5 text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-95 shadow-lg shadow-emerald-500/10">
+                        <i class="fa-solid fa-stethoscope"></i> Analyze Parameters
+                    </button>
+                    <button onclick="attachSoilToChat()" id="attach-soil-btn" class="bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white px-3 py-2.5 rounded-xl text-xs flex items-center justify-center gap-1 transition" title="Attach these metrics to your chat inquiry">
+                        <i class="fa-solid fa-paperclip"></i>
+                    </button>
+                </div>
+
+                <!-- Soil Results (Collapsible dynamic area) -->
+                <div id="soil-result-box" class="hidden mt-3 p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-medium text-slate-300">Soil Health Score</span>
+                        <div class="flex items-center gap-1">
+                            <span id="soil-score-badge" class="text-xs font-bold text-emerald-400 px-2 py-0.5 rounded-full bg-emerald-500/10">8.5/10</span>
+                        </div>
+                    </div>
+                    <div id="soil-result-text" class="text-xs text-slate-400 leading-relaxed max-h-32 overflow-y-auto">
+                        Evaluating parameters...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool 2: Weather Intelligence Widget -->
+            <div class="bg-slate-900/30 border border-slate-800/80 rounded-2xl p-5 glass-panel space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-slate-200 flex items-center gap-2 text-sm uppercase tracking-wide">
+                        <i class="fa-solid fa-cloud-sun text-sky-400"></i> Agri Weather Intel
+                    </h3>
+                    <div class="flex items-center gap-1">
+                        <input type="text" id="weather-search-input" placeholder="Enter City/State..." class="bg-slate-950 border border-slate-800 text-[10px] rounded-lg px-2 py-1 outline-none text-slate-300 focus:border-sky-500/60 w-28">
+                        <button onclick="fetchWeather()" class="bg-sky-600 hover:bg-sky-500 text-white rounded-lg p-1 text-[10px] aspect-square transition"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                </div>
+
+                <!-- Weather Status Board -->
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="bg-slate-950/60 border border-slate-800/60 rounded-xl p-3 flex flex-col items-center justify-center text-center">
+                        <span class="text-[10px] text-slate-500 uppercase font-semibold">Temperature</span>
+                        <span id="weather-temp" class="text-lg font-bold text-slate-200 mt-1">29°C</span>
+                        <span id="weather-temp-range" class="text-[8px] text-slate-500">Min 24 | Max 32</span>
+                    </div>
+                    <div class="bg-slate-950/60 border border-slate-800/60 rounded-xl p-3 flex flex-col items-center justify-center text-center">
+                        <span class="text-[10px] text-slate-500 uppercase font-semibold">Humidity</span>
+                        <span id="weather-humidity" class="text-lg font-bold text-sky-400 mt-1">62%</span>
+                        <span class="text-[8px] text-slate-500">Atmospheric</span>
+                    </div>
+                    <div class="bg-slate-950/60 border border-slate-800/60 rounded-xl p-3 flex flex-col items-center justify-center text-center">
+                        <span class="text-[10px] text-slate-500 uppercase font-semibold">Rain Prob</span>
+                        <span id="weather-rain-prob" class="text-lg font-bold text-amber-400 mt-1">20%</span>
+                        <span id="weather-wind" class="text-[8px] text-slate-500">Wind: 14 km/h</span>
+                    </div>
+                </div>
+
+                <!-- Farm Weather Action Guide -->
+                <div class="p-3 bg-sky-950/30 border border-sky-900/40 rounded-xl flex gap-3">
+                    <i class="fa-solid fa-circle-info text-sky-400 text-base shrink-0 mt-0.5"></i>
+                    <div>
+                        <h4 class="text-xs font-semibold text-sky-300">Agricultural Advisory</h4>
+                        <p id="weather-advisory" class="text-[11px] text-slate-400 mt-0.5 leading-normal">
+                            Conditions are optimal for applying fertilizer and pesticide. High humidity combined with medium temperatures is suitable for sowing seeds. No rain warning for the next 24 hours.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool 3: Government Scheme RAG Catalog -->
+            <div class="bg-slate-900/30 border border-slate-800/80 rounded-2xl p-5 glass-panel space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-slate-200 flex items-center gap-2 text-sm uppercase tracking-wide">
+                        <i class="fa-solid fa-shield-halved text-amber-500"></i> Government Schemes Finder
+                    </h3>
+                    <span class="text-[10px] text-amber-500 bg-amber-500/10 border border-amber-800/50 px-2 py-0.5 rounded-full">RAG Engine</span>
+                </div>
+
+                <!-- Scheme Search -->
+                <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 focus-within:border-amber-500/80 transition duration-200">
+                    <i class="fa-solid fa-magnifying-glass text-slate-500 text-xs"></i>
+                    <input type="text" id="scheme-search-input" placeholder="Search subsidies, crop insurance, KCC..." class="bg-transparent border-none outline-none flex-1 text-slate-200 text-xs placeholder:text-slate-500">
+                    <button onclick="searchSchemes()" class="bg-amber-600 hover:bg-amber-500 text-white rounded-lg px-2.5 py-1 text-[10px] font-semibold transition active:scale-95">
+                        Find
+                    </button>
+                </div>
+
+                <!-- Scheme Cards Output -->
+                <div id="scheme-results" class="space-y-3 max-h-56 overflow-y-auto pr-1">
+                    <!-- Default items seeded on page load -->
+                    <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl space-y-1">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-semibold text-slate-200">PM-KISAN</h4>
+                            <span class="text-[8px] bg-emerald-500/10 text-emerald-400 border border-emerald-800/50 px-1.5 py-0.5 rounded">Income Support</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 leading-normal">Provides ₹6,000 per year in three installments to support landholder farm inputs.</p>
+                    </div>
+                    <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl space-y-1">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-semibold text-slate-200">Kisan Credit Card (KCC)</h4>
+                            <span class="text-[8px] bg-blue-500/10 text-blue-400 border border-blue-800/50 px-1.5 py-0.5 rounded">Short Term Credit</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 leading-normal">Access low-interest credit for crops, fertilizers, and farm equipment without collateral up to ₹1.6 lakhs.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Global API Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 w-full max-w-md mx-4 space-y-4 shadow-2xl relative">
+            <button onclick="closeSettings()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-500">
+                    <i class="fa-solid fa-key text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-200">Gemini Configuration</h3>
+                    <p class="text-xs text-slate-400">Configure your Google Gemini API Key</p>
+                </div>
+            </div>
+            
+            <hr class="border-slate-800">
+            
+            <form onsubmit="handleSettingsSubmit(event)" class="space-y-4">
+                <div class="space-y-1">
+                    <label class="text-xs font-medium text-slate-300">Gemini API Key</label>
+                    <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 focus-within:border-brand-500 transition">
+                        <i class="fa-solid fa-lock text-slate-500 text-sm"></i>
+                        <input type="password" id="key-input" placeholder="AIzaSy..." class="bg-transparent border-none outline-none flex-1 text-slate-200 text-sm placeholder:text-slate-600" required>
+                    </div>
+                    <p class="text-[10px] text-slate-500">Get your key from Google AI Studio. It is saved locally on your server in .env file.</p>
+                </div>
+
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeSettings()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl py-2.5 text-xs font-semibold transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 bg-gradient-to-r from-brand-600 to-emerald-500 hover:from-brand-500 hover:to-emerald-400 text-white rounded-xl py-2.5 text-xs font-semibold shadow-lg shadow-brand-500/10 active:scale-95 transition">
+                        Save Configuration
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/80 px-6 py-4 flex items-center justify-between text-xs text-slate-500 mt-auto">
+        <p>© 2026 AgriSmart AI System. Powered by Gemini.</p>
+        <p class="flex items-center gap-1.5"><i class="fa-solid fa-circle text-[6px] text-emerald-500 animate-pulse"></i> Agent Network Core Active</p>
+    </footer>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>

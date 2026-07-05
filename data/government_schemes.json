@@ -1,0 +1,99 @@
+[
+  {
+    "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "description": "Income support scheme of Rs. 6,000 per year in three equal installments of Rs. 2,000 to all landholding farmer families in the country.",
+    "benefits": "Financial support of \u20b96,000 annually directly deposited into bank accounts.",
+    "eligibility": "All landholding farmer families. Requires land ownership records, Aadhaar, and bank account.",
+    "tags": [
+      "income support",
+      "financial aid",
+      "cash transfer",
+      "subsidy",
+      "pm-kisan"
+    ]
+  },
+  {
+    "title": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+    "description": "A government-sponsored crop insurance scheme that integrates multiple stakeholders and provides comprehensive risk insurance cover for crops against natural calamities, pests, and diseases.",
+    "benefits": "Insurance cover against crop failure. Uniform low premium of only 2% for Kharif crops, 1.5% for Rabi crops, and 5% for commercial/horticultural crops.",
+    "eligibility": "All farmers growing notified crops in notified areas. Loaner farmers are covered automatically; non-loaner farmers can opt-in.",
+    "tags": [
+      "insurance",
+      "crop cover",
+      "calamity",
+      "risk",
+      "damage",
+      "subsidy",
+      "pmfby"
+    ]
+  },
+  {
+    "title": "Pradhan Mantri Krishi Sinchayee Yojana (PMKSY) - Per Drop More Crop",
+    "description": "Focuses on improving water-use efficiency at the farm level through micro-irrigation systems like drip irrigation and sprinkler irrigation systems.",
+    "benefits": "Financial assistance/subsidy up to 55% for small and marginal farmers, and 45% for other farmers to install drip or sprinkler systems.",
+    "eligibility": "Farmers who own land or have lease agreements. Cooperative societies, self-help groups can also apply.",
+    "tags": [
+      "irrigation",
+      "water",
+      "drip irrigation",
+      "sprinkler",
+      "subsidy",
+      "pmksy"
+    ]
+  },
+  {
+    "title": "Soil Health Card Scheme",
+    "description": "Helps state governments to issue Soil Health Cards to all farmers in the country. The card provides details of N, P, K, pH, moisture, and micro-nutrients of their soil and fertilizer recommendations.",
+    "benefits": "Free soil testing and customized recommendations for fertilizer application to improve crop yield and soil health.",
+    "eligibility": "All farmers across India are eligible to get their soil tested and receive cards.",
+    "tags": [
+      "soil testing",
+      "soil health card",
+      "fertilizer recommendation",
+      "nutrients",
+      "npk"
+    ]
+  },
+  {
+    "title": "Sub-Mission on Agricultural Mechanization (SMAM)",
+    "description": "Promotes the purchase and usage of modern agricultural machinery and equipment among small and marginal farmers.",
+    "benefits": "Subsidies ranging from 40% to 50% for purchasing tractors, power tillers, seed drills, harvesters, and rotavators.",
+    "eligibility": "Individual farmers, self-help groups, and cooperative societies, with preference to small, marginal, and women farmers.",
+    "tags": [
+      "machinery",
+      "tractor",
+      "equipment",
+      "subsidy",
+      "mechanization",
+      "tools"
+    ]
+  },
+  {
+    "title": "Paramparagat Krishi Vikas Yojana (PKVY)",
+    "description": "Supports and promotes organic farming in India through a cluster approach. Focuses on soil health improvement and chemical-free farming.",
+    "benefits": "Financial assistance of \u20b950,000 per hectare for 3 years, out of which \u20b931,000 is given directly for organic inputs (seeds, bio-fertilizers).",
+    "eligibility": "Farmers willing to form clusters of 20 or more and adopt organic farming practices.",
+    "tags": [
+      "organic farming",
+      "bio-fertilizer",
+      "chemical-free",
+      "cluster",
+      "subsidy",
+      "pkvy"
+    ]
+  },
+  {
+    "title": "Kisan Credit Card (KCC) Scheme",
+    "description": "Provides farmers with timely and hassle-free access to short-term credit/loans for cultivating crops, buying seeds, fertilizers, and meeting domestic needs.",
+    "benefits": "Low-interest loans (interest rate around 4% after subvention) up to \u20b93 lakhs without collateral for up to \u20b91.6 lakhs.",
+    "eligibility": "All farmers, including owner-cultivators, tenant farmers, sharecroppers, and self-help groups of farmers.",
+    "tags": [
+      "loan",
+      "credit",
+      "cash",
+      "low interest",
+      "bank loan",
+      "kcc"
+    ]
+  }
+]

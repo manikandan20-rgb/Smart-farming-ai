@@ -1,0 +1,13 @@
+# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Local database and configuration
+.env
+data/farming.db
+data/vector_store.json
+
+# IDE config
+.vscode/
+.idea/
